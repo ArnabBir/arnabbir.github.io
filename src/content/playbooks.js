@@ -44,7 +44,7 @@ export const playbooks = entries.map(([id, sourceFile, title, category, format, 
   contentPath: `/library/playbooks/${id}.html`,
   sourceUrl: playbookSource,
   collection: "Master playbooks",
-  supportsThemeMessaging: false,
+  supportsThemeMessaging: id === "chatgpt-playbook",
   featured: false,
 }));
 
