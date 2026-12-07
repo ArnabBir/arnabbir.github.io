@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java DSA Daily Revision Cheat Sheet — SWE &amp; Senior SWE Edition</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    /* IDE Code Block & Custom Java Syntax Highlighting (One Dark inspired) */
+    .code-shell {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+    }
+    .code-pre {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      tab-size: 4;
+      overflow-x: auto;
+    }
+    .tok-kw   { color: #c084fc; font-weight: 500; } /* keywords: purple */
+    .tok-type { color: #38bdf8; }                  /* types/classes: sky */
+    .tok-str  { color: #4ade80; }                  /* strings/chars: green */
+    .tok-num  { color: #fb923c; }                  /* numbers: orange */
+    .tok-cmt  { color: #64748b; font-style: italic; } /* comments: slate */
+    .tok-fn   { color: #facc15; }                  /* methods: amber */
+
+    /* Active Recall / Quiz Mode Blur */
+    body.quiz-mode .quiz-blur {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+      position: relative;
+    }
+    body.quiz-mode .quiz-blur:hover {
+      filter: blur(5px);
+    }
+    body.quiz-mode .quiz-blur.revealed {
+      filter: none;
+      user-select: text;
+    }
+
+    /* Print / Save-as-PDF Styles */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-full {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.quiz-mode .quiz-blur {
+        filter: none !important;
+      }
+      .template-card, .callout-box, .data-table-wrap {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+      .code-shell {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .tok-kw   { color: #7e22ce !important; }
+      .tok-type { color: #0369a1 !important; }
+      .tok-str  { color: #15803d !important; }
+      .tok-num  { color: #c2410c !important; }
+      .tok-cmt  { color: #64748b !important; }
+      .tok-fn   { color: #a16207 !important; }
+      h2 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Top Sticky Toolbar -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand + Mobile Menu -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-sm">
+          {}
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-bold text-sm text-slate-900 dark:text-white tracking-tight">Java DSA Handbook</div>
+          <div class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">SWE &amp; Senior SWE • V2</div>
+        </div>
+      </div>
+
+      <!-- Live Search -->
+      <div class="flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search patterns, templates, Big-O (e.g. Dijkstra, LFU, KMP)..."
+          class="w-full pl-9 pr-16 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300">
+          Clear
+        </button>
+      </div>
+
+      <!-- Controls: Timer, Quiz Mode, Theme, Print -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- 10-Min Countdown Timer Pill -->
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500" id="timerDot"></span>
+          <span id="timerDisplay" class="font-semibold text-slate-800 dark:text-slate-100">10:00</span>
+          <button id="timerToggleBtn" class="ml-1 px-1.5 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-sans font-semibold transition">Start</button>
+          <button id="timerResetBtn" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400" title="Reset 10-min timer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+
+        <!-- Quiz / Active Recall Toggle -->
+        <button id="quizToggleBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200 transition" title="Blur patterns & code to test memory">
+          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span class="hidden sm:inline">Quiz Mode</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200 transition" title="Toggle Dark/Light Mode">
+          <svg id="sunIcon" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Print / Save PDF -->
+        <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">Save PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Recall Banner (visible only in Quiz Mode) -->
+    <div id="quizBanner" class="hidden bg-indigo-600 text-white text-xs font-medium py-1.5 px-4 text-center">
+      Active Recall Mode ON — Pattern names &amp; Java code are blurred. Click any blurred block to reveal or hide it!
+    </div>
+  </header>
+
+  <!-- Main Layout Shell -->
+  <div class="max-w-[1600px] mx-auto flex relative">
+
+    <!-- Left Sticky Sidebar TOC -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-16 left-0 z-30 w-72 h-[calc(100vh-4rem)] overflow-y-auto bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <!-- Category Filter Pills -->
+      <div class="mb-5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Filter Templates</div>
+        <div class="flex flex-wrap gap-1.5" id="categoryFilters">
+          <button data-cat="all" class="cat-pill active px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">All</button>
+          <button data-cat="core" class="cat-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Core</button>
+          <button data-cat="graphs" class="cat-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Graphs &amp; Trees</button>
+          <button data-cat="dp" class="cat-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">DP &amp; Bits</button>
+          <button data-cat="senior" class="cat-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Senior Advanced</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-1 text-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Sections</div>
+        <a href="#sec-1" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">1. Big-O &amp; Constraints</a>
+        <a href="#sec-2" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">2. Java Syntax Muscle Memory</a>
+        <a href="#sec-3" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">3. Pattern Decoder (20 Cues)</a>
+        <a href="#sec-4" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">4. Core Java Templates (13)</a>
+        <div class="pl-4 space-y-0.5 text-xs text-slate-500 dark:text-slate-400 border-l-2 border-slate-200 dark:border-slate-800 ml-3">
+          <a href="#t-4-1" class="block py-1 hover:text-indigo-600">4.1 Sliding Window</a>
+          <a href="#t-4-2" class="block py-1 hover:text-indigo-600">4.2 Prefix Sum + HashMap</a>
+          <a href="#t-4-3" class="block py-1 hover:text-indigo-600">4.3 Binary Search (2 Templates)</a>
+          <a href="#t-4-4" class="block py-1 hover:text-indigo-600">4.4 Linked Lists</a>
+          <a href="#t-4-5" class="block py-1 hover:text-indigo-600">4.5 Monotonic Stack &amp; Deque</a>
+          <a href="#t-4-6" class="block py-1 hover:text-indigo-600">4.6 Intervals</a>
+          <a href="#t-4-7" class="block py-1 hover:text-indigo-600">4.7 Heaps &amp; Two Heaps</a>
+          <a href="#t-4-8" class="block py-1 hover:text-indigo-600">4.8 Trees (BFS, Inorder, LCA)</a>
+          <a href="#t-4-9" class="block py-1 hover:text-indigo-600">4.9 Graphs (Big 4)</a>
+          <a href="#t-4-10" class="block py-1 hover:text-indigo-600">4.10 Trie</a>
+          <a href="#t-4-11" class="block py-1 hover:text-indigo-600">4.11 Backtracking</a>
+          <a href="#t-4-12" class="block py-1 hover:text-indigo-600">4.12 Dynamic Programming</a>
+          <a href="#t-4-13" class="block py-1 hover:text-indigo-600">4.13 Bit Manipulation &amp; Math</a>
+        </div>
+        <a href="#sec-5" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">5. Senior Advanced Templates</a>
+        <div class="pl-4 space-y-0.5 text-xs text-slate-500 dark:text-slate-400 border-l-2 border-slate-200 dark:border-slate-800 ml-3">
+          <a href="#t-5-1" class="block py-1 hover:text-indigo-600">5.1 Segment Tree</a>
+          <a href="#t-5-2" class="block py-1 hover:text-indigo-600">5.2 Fenwick Tree (BIT)</a>
+          <a href="#t-5-3" class="block py-1 hover:text-indigo-600">5.3 LRU Cache</a>
+          <a href="#t-5-4" class="block py-1 hover:text-indigo-600">5.4 LFU Cache</a>
+          <a href="#t-5-5" class="block py-1 hover:text-indigo-600">5.5 KMP String Matching</a>
+        </div>
+        <a href="#sec-6" class="toc-link block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400">6. Senior Signals &amp; Daily Routine</a>
+      </nav>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="no-print hidden fixed inset-0 z-20 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- Main Content Area -->
+    <main class="print-full flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-8 space-y-12">
+
+      <!-- Hero Header -->
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-indigo-500/20">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              <span>SWE &amp; Senior SWE Interview Edition</span>
+              <span>•</span>
+              <span>10-Minute Daily Scan</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Java DSA Daily Revision Cheat Sheet</h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Every section is built around <strong class="text-white">mental hooks</strong>—the exact cue that tells you <em>when</em> to reach for a pattern, its Big-O complexity, and the clean, bug-free Java template to commit to muscle memory.
+            </p>
+          </div>
+          <!-- Complexity Legend -->
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 shrink-0 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Big-O Color Legend</div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-mono font-semibold">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">O(1) / O(log N)</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">O(N)</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">O(N log N)</span>
+              <span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">O(N²) / O(N³)</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">O(2ᴺ) / O(N!)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 1: BIG-O & CONSTRAINT DECODER                        -->
+      <!-- ============================================================ -->
+      <section id="sec-1" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">1</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Big-O &amp; Constraint Decoder</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">First 30 seconds of any interview: assume ~<strong>10⁸ basic operations/sec</strong> in Java and eliminate non-viable approaches immediately.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Constraint Table -->
+          <div class="data-table-wrap bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 font-bold text-sm text-slate-800 dark:text-slate-100">
+              Constraint-to-Algorithm Lookup
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold">
+                  <tr>
+                    <th class="px-4 py-2.5">Max N</th>
+                    <th class="px-4 py-2.5">Target Time</th>
+                    <th class="px-4 py-2.5">Typical Patterns</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 11</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">O(N!)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Permutations, N-Queens, brute-force backtracking</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 20</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">O(2ᴺ) / O(N·2ᴺ)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Subsets, Bitmask DP, Meet-in-the-Middle</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 400</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">O(N³)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Floyd-Warshall, Interval DP (MCM, Burst Balloons)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 5,000</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">O(N²)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">2D DP (LCS, Edit Distance), nested loops, Bellman-Ford</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 10⁵–5×10⁵</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">O(N log N)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Sorting, Binary Search on Answer, Heaps, Merge Sort, Segment Tree / Fenwick</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 10⁶–10⁷</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">O(N)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Two Pointers, Sliding Window, Prefix Sum, Monotonic Stack, HashMap, BFS/DFS, KMP</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold whitespace-nowrap">N &le; 10¹⁸</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">O(log N) / O(1)</span></td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Binary Search, Fast Exponentiation, Bit Manipulation, Math</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Java Collections Table -->
+          <div class="data-table-wrap bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 font-bold text-sm text-slate-800 dark:text-slate-100">
+              Java Collections Time Complexity &amp; Senior Gotchas
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold">
+                  <tr>
+                    <th class="px-4 py-2.5">Structure</th>
+                    <th class="px-4 py-2.5">Access / Insert</th>
+                    <th class="px-4 py-2.5">Best Use &amp; Senior Gotcha</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">ArrayList</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(1) get / O(1)* end</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Default dynamic array; avoid <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">remove(0)</code> in loops (O(N))</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">ArrayDeque</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(1) both ends</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300"><strong>Always use for Stack &amp; Queue</strong> (faster than legacy Stack/LinkedList); rejects <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">null</code></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">HashMap / Set</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(1) avg / O(N) worst</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Java 8+ treeifies heavy buckets to O(log N) for comparable keys</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">LinkedHashMap</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(1) avg</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Insertion or access order (<code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">accessOrder = true</code> = instant LRU Cache)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">TreeMap / Set</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(log N)</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Sorted keys + <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">floorKey</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">ceilingKey</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">higherKey</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">lowerKey</code></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-2.5 font-mono font-semibold text-indigo-600 dark:text-indigo-400">PriorityQueue</td>
+                    <td class="px-4 py-2.5 font-mono text-xs">O(1) peek / O(log N)</td>
+                    <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Min-heap by default; <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 rounded">remove(obj)</code> is O(N) — use lazy deletion</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 2: JAVA SYNTAX MUSCLE MEMORY                         -->
+      <!-- ============================================================ -->
+      <section id="sec-2" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Java Interview Syntax &amp; Bug-Proof Muscle Memory</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Keep these idioms automatic so you never burn interview time fighting syntax or integer overflow bugs.</p>
+          </div>
+        </div>
+
+        <div class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="java syntax comparator arraydeque hashmap merge computeifabsent stringbuilder record sequencedcollection timsort quicksort">
+          <div class="code-mount" data-filename="JavaIdioms.java" data-code="// 1. Safe Comparators (NEVER do (a, b) -> a - b; overflows on Integer.MIN_VALUE!)
+Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+PriorityQueue<int[]> minPq = new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));
+
+// 2. Stack & Queue via ArrayDeque (consistent end pairs prevent bugs)
+Deque<Integer> stack = new ArrayDeque<>(); // push() / pop() / peek()
+Deque<Integer> queue = new ArrayDeque<>(); // offerLast() / pollFirst() / peekFirst()
+
+// 3. Map One-Liners (clean frequency & adjacency list building)
+map.merge(key, 1, Integer::sum);                                   // increment count
+map.put(key, map.getOrDefault(key, 0) + 1);                        // classic alternative
+graph.computeIfAbsent(u, k -> new ArrayList<>()).add(v);           // adjacency list
+
+// 4. Strings & Char Math (Strings are immutable; always use StringBuilder in loops)
+int[] freq = new int[26];
+freq[c - 'a']++;                                                   // lowercase a-z trick
+StringBuilder sb = new StringBuilder();
+sb.append(c);
+sb.deleteCharAt(sb.length() - 1);                                  // backtracking undo
+
+// 5. Clean Pair/Node without boilerplate (Java 16+)
+record State(int node, int dist) {}
+
+// 6. Java 21 Sequenced Collections (when target runtime is Java 21+)
+list.getFirst(); list.getLast(); list.removeLast();                // replaces list.get(list.size() - 1)
+
+// 7. Primitive Array Pitfall:
+// Arrays.sort(int[]) uses Dual-Pivot Quicksort (worst-case O(N^2))
+// Arrays.sort(Integer[]) / Collections.sort() uses TimSort (guaranteed O(N log N))
+// Convert List<int[]> to int[][]: list.toArray(new int[0][]);"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="callout-box p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-200">
+              <strong class="block font-bold mb-0.5">Senior Trap: Null in ArrayDeque</strong>
+              <code>ArrayDeque</code> throws <code>NullPointerException</code> if you enqueue <code>null</code>—always check children before offering them in tree BFS.
+            </div>
+            <div class="callout-box p-3 rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 text-sky-900 dark:text-sky-200">
+              <strong class="block font-bold mb-0.5">Length vs. Size</strong>
+              <code>String</code> uses <code>.length()</code>, arrays use <code>.length</code>, and collections use <code>.size()</code>.
+            </div>
+            <div class="callout-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-emerald-900 dark:text-emerald-200">
+              <strong class="block font-bold mb-0.5">Java 21 Convenience</strong>
+              <code>SequencedCollection</code> adds <code>getFirst()</code> &amp; <code>getLast()</code> on ordered collections like <code>ArrayList</code> and <code>LinkedHashSet</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 3: PATTERN RECOGNITION DECODER                       -->
+      <!-- ============================================================ -->
+      <section id="sec-3" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">3</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Pattern Recognition Decoder</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">"See This Cue &rarr; Use This Pattern." Toggle <strong>Quiz Mode</strong> above to test yourself on all 20 cues!</p>
+            </div>
+          </div>
+          <span id="decoderCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">20 / 20 cues</span>
+        </div>
+
+        <div class="data-table-wrap bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm" id="decoderTable">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold">
+                <tr>
+                  <th class="px-4 py-3">Problem Cue / Trigger Phrase</th>
+                  <th class="px-4 py-3">Pattern (Blurred in Quiz Mode)</th>
+                  <th class="px-4 py-3">Core Data Structure</th>
+                  <th class="px-4 py-3">Time</th>
+                </tr>
+              </thead>
+              <tbody id="decoderBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 4: CORE BUILDING BLOCKS (13 TEMPLATES)               -->
+      <!-- ============================================================ -->
+      <section id="sec-4" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">4</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Core Building Blocks &amp; Copy-Paste Java Templates</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">All 13 foundational interview templates with Mental Hooks, Big-O badges, and Senior pro tips.</p>
+          </div>
+        </div>
+
+        <div id="coreTemplatesContainer" class="space-y-6">
+          <!-- 4.1 Sliding Window -->
+          <article id="t-4-1" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="sliding window variable size subarray substring at most k exact k">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.1 Sliding Window (Variable Size)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Time: O(N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(K)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> <em>Expand right &rarr; shrink left while invalid &rarr; update answer.</em> Use only when adding elements monotonically worsens (or improves) validity (e.g., positive numbers or character counts).
+            </div>
+            <div class="code-mount" data-filename="SlidingWindow.java" data-code="// Time: O(N) | Space: O(K) where K = distinct elements
+int left = 0, best = 0;
+Map<Character, Integer> freq = new HashMap<>();
+
+for (int right = 0; right < s.length(); right++) {
+    char r = s.charAt(right);
+    freq.merge(r, 1, Integer::sum);              // 1. Expand
+
+    while (isInvalid(freq)) {                    // 2. Shrink until valid
+        char l = s.charAt(left++);
+        if (freq.merge(l, -1, Integer::sum) == 0) freq.remove(l);
+    }
+    best = Math.max(best, right - left + 1);     // 3. Record valid window
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold">Pro Tip</span>
+              <span>"At Most K" vs. "Exact K": <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">exactly(k) = atMost(k) - atMost(k - 1)</code>.</span>
+            </div>
+          </article>
+
+          <!-- 4.2 Prefix Sum + HashMap -->
+          <article id="t-4-2" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="prefix sum hashmap subarray sum equals k negative numbers">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.2 Prefix Sum + HashMap</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Time: O(N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(N)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> <code>prefix[j] - prefix[i] == k</code> means look up <code>prefix - k</code> in the map. Always seed <code>map.put(0, 1)</code> (for counts) or <code>map.put(0, -1)</code> (for longest length).
+            </div>
+            <div class="code-mount" data-filename="PrefixSumHashMap.java" data-code="// Count subarrays summing to k (works with negative numbers!)
+// Time: O(N) | Space: O(N)
+Map<Integer, Integer> seen = new HashMap<>();
+seen.put(0, 1);
+int prefix = 0, count = 0;
+
+for (int x : nums) {
+    prefix += x;
+    count += seen.getOrDefault(prefix - k, 0);
+    seen.merge(prefix, 1, Integer::sum);
+}"></div>
+          </article>
+
+          <!-- 4.3 Binary Search -->
+          <article id="t-4-3" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="binary search first true last true lower bound upper bound minimize maximum maximize minimum">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.3 Binary Search (The Only 2 Templates You Need)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Time: O(log N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(1)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 space-y-1">
+              <div><strong>Mental Hook:</strong> Frame every problem as a boolean predicate:</div>
+              <div>• <strong>First True (<code>FFFFTTTT</code>)</strong> &rarr; Floor mid: <code>mid = lo + (hi - lo) / 2</code>, keep <code>hi = mid</code>.</div>
+              <div>• <strong>Last True (<code>TTTTFFFF</code>)</strong> &rarr; Ceil mid: <code>mid = lo + (hi - lo + 1) / 2</code>, keep <code>lo = mid</code> (the <code>+ 1</code> prevents infinite loops when <code>hi == lo + 1</code>).</div>
+            </div>
+            <div class="code-mount" data-filename="BinarySearchTemplates.java" data-code="// Template A: First True (Lower Bound / Minimize Maximum) | Time: O(log N)
+int firstTrue(int lo, int hi) {
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (isFeasible(mid)) hi = mid;   // mid works; try smaller
+        else lo = mid + 1;               // mid fails; discard left
+    }
+    return lo; // verify isFeasible(lo) if answer may not exist
+}
+
+// Template B: Last True (Upper Bound / Maximize Minimum) | Time: O(log N)
+int lastTrue(int lo, int hi) {
+    while (lo < hi) {
+        int mid = lo + (hi - lo + 1) / 2; // bias RIGHT!
+        if (isFeasible(mid)) lo = mid;    // mid works; try larger
+        else hi = mid - 1;                // mid fails; discard right
+    }
+    return lo;
+}"></div>
+          </article>
+
+          <!-- 4.4 Linked Lists -->
+          <article id="t-4-4" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="linked list dummy node reverse fast slow pointers floyd cycle middle">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.4 Linked Lists (Dummy Node, Fast/Slow, In-Place Reversal)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Time: O(N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Space: O(1)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Whenever <code>head</code> might change, create <code>ListNode dummy = new ListNode(0, head)</code> and return <code>dummy.next</code>.
+            </div>
+            <div class="code-mount" data-filename="LinkedListCore.java" data-code="// 1. In-Place Reversal | Time: O(N) | Space: O(1)
+ListNode reverse(ListNode head) {
+    ListNode prev = null, curr = head;
+    while (curr != null) {
+        ListNode next = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}
+
+// 2. Find Middle & Cycle Entry (Floyd's) | Time: O(N) | Space: O(1)
+// Second middle on even list: while (fast != null && fast.next != null)
+// First middle (for Merge Sort split): while (fast.next != null && fast.next.next != null)
+ListNode detectCycleStart(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) {
+            slow = head;                 // reset one pointer to head
+            while (slow != fast) {       // move both 1 step -> meet at cycle entry
+                slow = slow.next;
+                fast = fast.next;
+            }
+            return slow;
+        }
+    }
+    return null;
+}"></div>
+          </article>
+
+          <!-- 4.5 Monotonic Stack & Deque -->
+          <article id="t-4-5" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="monotonic stack deque next greater element sliding window maximum histogram">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.5 Monotonic Stack &amp; Monotonic Deque</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Time: O(N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(N) / O(K)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Store <strong>indices</strong>, not values. <strong>Next Greater</strong> &rarr; decreasing stack (pop when <code>nums[top] &lt; nums[i]</code>). <strong>Next Smaller</strong> &rarr; increasing stack (pop when <code>nums[top] &gt; nums[i]</code>).
+            </div>
+            <div class="code-mount" data-filename="MonotonicStackDeque.java" data-code="// Next Greater Element | Time: O(N) (each index pushed/popped once) | Space: O(N)
+int[] nextGreater(int[] nums) {
+    int n = nums.length;
+    int[] res = new int[n];
+    Arrays.fill(res, -1);
+    Deque<Integer> st = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) {
+        while (!st.isEmpty() && nums[st.peek()] < nums[i]) {
+            res[st.pop()] = nums[i];
+        }
+        st.push(i);
+    }
+    return res;
+}
+
+// Sliding Window Maximum (Monotonic Deque) | Time: O(N) | Space: O(K)
+int[] maxSlidingWindow(int[] nums, int k) {
+    Deque<Integer> dq = new ArrayDeque<>(); // front = max index
+    int[] res = new int[nums.length - k + 1];
+    for (int i = 0; i < nums.length; i++) {
+        while (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();      // expire old
+        while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast(); // drop dominated
+        dq.offerLast(i);
+        if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];
+    }
+    return res;
+}"></div>
+          </article>
+
+          <!-- 4.6 Intervals -->
+          <article id="t-4-6" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="intervals merge meeting rooms sweep line overlapping">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.6 Intervals (Merge &amp; Minimum Rooms)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Time: O(N log N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(N)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> <strong>Merge / Insert / Overlap</strong> &rarr; Sort by <strong>start</strong> time. <strong>Max Non-Overlapping / Min Arrows</strong> &rarr; Sort by <strong>end</strong> time (greedy: earliest finish leaves maximum room).
+            </div>
+            <div class="code-mount" data-filename="MergeIntervals.java" data-code="// Merge Intervals | Time: O(N log N) | Space: O(N)
+int[][] merge(int[][] intervals) {
+    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+    List<int[]> res = new ArrayList<>();
+    for (int[] cur : intervals) {
+        if (res.isEmpty() || res.get(res.size() - 1)[1] < cur[0]) {
+            res.add(cur);
+        } else {
+            int[] last = res.get(res.size() - 1);
+            last[1] = Math.max(last[1], cur[1]);
+        }
+    }
+    return res.toArray(new int[0][]);
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold">Min Meeting Rooms Trick</span>
+              <span>Sort by start; push end times into a min-heap. If <code>pq.peek() &lt;= cur[0]</code>, <code>pq.poll()</code>. Always <code>pq.offer(cur[1])</code>. Answer = <code>pq.size()</code>.</span>
+            </div>
+          </article>
+
+          <!-- 4.7 Heaps -->
+          <article id="t-4-7" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="heaps priorityqueue top k two heaps streaming median">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.7 Heaps (Top K &amp; Two Heaps Streaming Median)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">add: O(log N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">median: O(1)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> For <strong>Top K Largest</strong>, use a <strong>Min-Heap</strong> of size K (so the smallest of the top K gets evicted in O(log K)).
+            </div>
+            <div class="code-mount" data-filename="MedianFinder.java" data-code="// Streaming Median (Two Heaps) | addNum: O(log N) | findMedian: O(1)
+PriorityQueue<Integer> maxLo = new PriorityQueue<>(Collections.reverseOrder()); // smaller half
+PriorityQueue<Integer> minHi = new PriorityQueue<>();                           // larger half
+
+void addNum(int num) {
+    maxLo.offer(num);
+    minHi.offer(maxLo.poll());               // ensure all in maxLo <= all in minHi
+    if (minHi.size() > maxLo.size()) {       // keep maxLo size == minHi or minHi + 1
+        maxLo.offer(minHi.poll());
+    }
+}
+
+double findMedian() {
+    return maxLo.size() > minHi.size()
+        ? maxLo.peek()
+        : (maxLo.peek() + minHi.peek()) / 2.0;
+}"></div>
+          </article>
+
+          <!-- 4.8 Trees -->
+          <article id="t-4-8" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="graphs" data-search="trees bfs level order iterative inorder bst lca lowest common ancestor dfs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.8 Trees (BFS Level-Order, Iterative Inorder, LCA)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Time: O(N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(W) / O(H)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Tree DFS boils down to <strong>Top-Down</strong> (pass state via parameters) vs. <strong>Bottom-Up</strong> (return value from children, update global <code>ans</code>—diameter, max path sum, LCA).
+            </div>
+            <div class="code-mount" data-filename="TreeTemplates.java" data-code="// 1. Level-Order BFS | Time: O(N) | Space: O(W) max width
+List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> res = new ArrayList<>();
+    if (root == null) return res;
+    Deque<TreeNode> q = new ArrayDeque<>();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        int size = q.size();                 // snapshot current level size!
+        List<Integer> level = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            TreeNode node = q.poll();
+            level.add(node.val);
+            if (node.left != null) q.offer(node.left);
+            if (node.right != null) q.offer(node.right);
+        }
+        res.add(level);
+    }
+    return res;
+}
+
+// 2. Iterative Inorder (Gold for BST Kth Smallest / BST Iterator) | Time: O(N) | Space: O(H)
+List<Integer> inorder(TreeNode root) {
+    List<Integer> res = new ArrayList<>();
+    Deque<TreeNode> st = new ArrayDeque<>();
+    TreeNode curr = root;
+    while (curr != null || !st.isEmpty()) {
+        while (curr != null) { st.push(curr); curr = curr.left; }
+        curr = st.pop();
+        res.add(curr.val);
+        curr = curr.right;
+    }
+    return res;
+}
+
+// 3. Lowest Common Ancestor (Binary Tree) | Time: O(N) | Space: O(H)
+TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
+    if (root == null || root == p || root == q) return root;
+    TreeNode left = lca(root.left, p, q);
+    TreeNode right = lca(root.right, p, q);
+    if (left != null && right != null) return root;
+    return left != null ? left : right;
+}"></div>
+          </article>
+
+          <!-- 4.9 Graphs -->
+          <article id="t-4-9" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-5" data-cat="graphs" data-search="graphs bfs grid multi source topological sort kahn cycle dijkstra shortest path union find dsu">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.9 Graphs — The Big 4 Templates</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">BFS / Topo: O(V+E)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Dijkstra: O((V+E)log V)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">DSU: O(α(N))</span>
+              </div>
+            </div>
+
+            <!-- 4.9A -->
+            <div class="space-y-2">
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">A. Grid Multi-Source BFS (Shortest Path / Rotten Oranges)</div>
+              <div class="callout-box p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs text-indigo-950 dark:text-indigo-200">
+                <strong>Mental Hook:</strong> Mark <code>visited</code> <strong>at enqueue time</strong>, not pop time—otherwise duplicate nodes blow up memory and time.
+              </div>
+              <div class="code-mount" data-filename="GridBFS.java" data-code="// Time: O(R * C) | Space: O(R * C)
+int[][] DIRS = {{1,0}, {-1,0}, {0,1}, {0,-1}};
+// Inside BFS loop:
+for (int[] d : DIRS) {
+    int nr = r + d[0], nc = c + d[1];
+    if (nr >= 0 && nr < R && nc >= 0 && nc < C && !vis[nr][nc] && grid[nr][nc] == 1) {
+        vis[nr][nc] = true;                  // mark BEFORE offering!
+        q.offer(new int[]{nr, nc});
+    }
+}"></div>
+            </div>
+
+            <!-- 4.9B -->
+            <div class="space-y-2">
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">B. Topological Sort (Kahn's Algorithm + Cycle Detection)</div>
+              <div class="callout-box p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs text-indigo-950 dark:text-indigo-200">
+                <strong>Mental Hook:</strong> Peel nodes with <code>indegree == 0</code>. If processed count is less than <code>n</code>, a cycle exists.
+              </div>
+              <div class="code-mount" data-filename="TopologicalSort.java" data-code="// Time: O(V + E) | Space: O(V + E)
+int[] topoSort(int n, int[][] edges) {
+    List<List<Integer>> adj = new ArrayList<>();
+    int[] indeg = new int[n];
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    for (int[] e : edges) {                  // u -> v
+        adj.get(e[0]).add(e[1]);
+        indeg[e[1]]++;
+    }
+    Deque<Integer> q = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) if (indeg[i] == 0) q.offer(i);
+
+    int[] order = new int[n];
+    int idx = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        order[idx++] = u;
+        for (int v : adj.get(u)) {
+            if (--indeg[v] == 0) q.offer(v);
+        }
+    }
+    return idx == n ? order : new int[0];    // empty => cycle detected
+}"></div>
+            </div>
+
+            <!-- 4.9C -->
+            <div class="space-y-2">
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">C. Dijkstra's Shortest Path (Non-Negative Weights)</div>
+              <div class="callout-box p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs text-indigo-950 dark:text-indigo-200">
+                <strong>Mental Hook:</strong> Min-heap by distance + <strong>skip stale entries</strong> (<code>if (d &gt; dist[u]) continue;</code>). Never use with negative edges (use Bellman-Ford O(VE) instead). For 0/1 edge weights, use an <code>ArrayDeque</code> (weight 0 &rarr; <code>offerFirst</code>, weight 1 &rarr; <code>offerLast</code>) for O(V + E).
+              </div>
+              <div class="code-mount" data-filename="Dijkstra.java" data-code="// Time: O((V + E) log V) | Space: O(V + E)
+int[] dijkstra(int n, List<List<int[]>> adj, int src) {
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+    pq.offer(new int[]{src, 0}); // {node, dist}
+
+    while (!pq.isEmpty()) {
+        int[] cur = pq.poll();
+        int u = cur[0], d = cur[1];
+        if (d > dist[u]) continue;           // stale entry check (crucial!)
+        for (int[] e : adj.get(u)) {
+            int v = e[0], w = e[1];
+            if (d + w < dist[v]) {
+                dist[v] = d + w;
+                pq.offer(new int[]{v, dist[v]});
+            }
+        }
+    }
+    return dist;
+}"></div>
+            </div>
+
+            <!-- 4.9D -->
+            <div class="space-y-2">
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">D. Union-Find / Disjoint Set Union (DSU)</div>
+              <div class="callout-box p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs text-indigo-950 dark:text-indigo-200">
+                <strong>Mental Hook:</strong> Path compression in <code>find</code> + union by rank = O(α(N)) &approx; O(1) per op. Returning <code>boolean</code> from <code>union</code> immediately detects cycles (e.g., Kruskal's MST, Redundant Connection).
+              </div>
+              <div class="code-mount" data-filename="DSU.java" data-code="class DSU {
+    int[] parent, rank;
+    int components;
+
+    DSU(int n) {
+        parent = new int[n]; rank = new int[n]; components = n;
+        for (int i = 0; i < n; i++) parent[i] = i;
+    }
+    int find(int x) {
+        return parent[x] == x ? x : (parent[x] = find(parent[x])); // path compression
+    }
+    boolean union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return false;          // already connected (cycle!)
+        if (rank[ra] < rank[rb]) parent[ra] = rb;
+        else if (rank[ra] > rank[rb]) parent[rb] = ra;
+        else { parent[rb] = ra; rank[ra]++; }
+        components--;
+        return true;
+    }
+}"></div>
+            </div>
+          </article>
+
+          <!-- 4.10 Trie -->
+          <article id="t-4-10" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="graphs" data-search="trie prefix tree autocomplete word dictionary">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.10 Trie (Prefix Tree)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Ops: O(L) / word</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Each node is a 26-slot array + <code>isEnd</code>. Insert, Search, and StartsWith are all O(L) where L is word length.
+            </div>
+            <div class="code-mount" data-filename="Trie.java" data-code="class TrieNode {
+    TrieNode[] next = new TrieNode[26];
+    boolean isEnd;
+}
+
+class Trie {
+    TrieNode root = new TrieNode();
+
+    void insert(String word) {
+        TrieNode cur = root;
+        for (char c : word.toCharArray()) {
+            int idx = c - 'a';
+            if (cur.next[idx] == null) cur.next[idx] = new TrieNode();
+            cur = cur.next[idx];
+        }
+        cur.isEnd = true;
+    }
+    boolean search(String word) {
+        TrieNode node = findNode(word);
+        return node != null && node.isEnd;
+    }
+    boolean startsWith(String prefix) {
+        return findNode(prefix) != null;
+    }
+    private TrieNode findNode(String s) {
+        TrieNode cur = root;
+        for (char c : s.toCharArray()) {
+            cur = cur.next[c - 'a'];
+            if (cur == null) return null;
+        }
+        return cur;
+    }
+}"></div>
+          </article>
+
+          <!-- 4.11 Backtracking -->
+          <article id="t-4-11" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="core" data-search="backtracking subsets permutations combinations duplicates choose explore unchoose">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.11 Backtracking (Choose &rarr; Explore &rarr; Unchoose)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">Time: O(N·2ᴺ) / O(N!)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(N) stack</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Always copy <code>new ArrayList&lt;&gt;(path)</code> when adding to <code>res</code>. To skip duplicates, <strong>sort first</strong> and skip <code>if (i &gt; start &amp;&amp; nums[i] == nums[i - 1]) continue;</code>.
+            </div>
+            <div class="code-mount" data-filename="Backtracking.java" data-code="// Subsets II / Combinations with Duplicates | Time: O(N * 2^N) | Space: O(N) stack
+void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+    res.add(new ArrayList<>(path));          // snapshot current subset
+    for (int i = start; i < nums.length; i++) {
+        if (i > start && nums[i] == nums[i - 1]) continue; // skip same-level dupes
+        path.add(nums[i]);                   // 1. Choose
+        backtrack(nums, i + 1, path, res);   // 2. Explore (use `i` instead of `i+1` if reuse allowed)
+        path.remove(path.size() - 1);        // 3. Unchoose
+    }
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold">Permutations Difference</span>
+              <span>Loop starts at <code>i = 0</code> with <code>boolean[] used</code>. Skip duplicates via <code>if (used[i] || (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1] &amp;&amp; !used[i - 1])) continue;</code>.</span>
+            </div>
+          </article>
+
+          <!-- 4.12 Dynamic Programming -->
+          <article id="t-4-12" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="dp" data-search="dynamic programming dp knapsack unbounded coin change lis lcs edit distance interval">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.12 Dynamic Programming (The 6 Core Shapes)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">O(States × Trans)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+              <strong>Mental Hook:</strong> Define <code>dp[state]</code> in one crisp English sentence <em>before</em> writing code. Start with Top-Down Recursion + Memoization (<code>Integer[][] memo</code>), then convert to Bottom-Up only if asked to optimize space.
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase font-bold">
+                  <tr>
+                    <th class="px-3 py-2">DP Family</th>
+                    <th class="px-3 py-2">State Definition</th>
+                    <th class="px-3 py-2">Transition / Memory Trick</th>
+                    <th class="px-3 py-2">Complexity</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="px-3 py-2 font-semibold">1D Linear (House Robber)</td><td class="px-3 py-2 font-mono">dp[i] = best up to i</td><td class="px-3 py-2"><code>max(dp[i-1], dp[i-2]+nums[i])</code> &rarr; 2 vars</td><td class="px-3 py-2 font-mono">O(N) / O(1)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">0/1 Knapsack (Partition)</td><td class="px-3 py-2 font-mono">dp[w] = best for cap w</td><td class="px-3 py-2">Iterate <code>w</code> <strong>backwards</strong> (<code>W</code> down to <code>wt</code>)</td><td class="px-3 py-2 font-mono">O(N·W) / O(W)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Unbounded (Coin Change)</td><td class="px-3 py-2 font-mono">dp[w] = min coins / ways</td><td class="px-3 py-2">Iterate <code>w</code> <strong>forwards</strong> (<code>wt</code> up to <code>W</code>)</td><td class="px-3 py-2 font-mono">O(N·W) / O(W)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">2-String (LCS, Edit Dist)</td><td class="px-3 py-2 font-mono">dp[i][j] = s1[0..i), s2[0..j)</td><td class="px-3 py-2">Match &rarr; <code>dp[i-1][j-1]+1</code>; mismatch &rarr; neighbors</td><td class="px-3 py-2 font-mono">O(M·N)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">LIS</td><td class="px-3 py-2 font-mono">tails[k] = min tail len k+1</td><td class="px-3 py-2">Binary search <code>tails</code> to replace or append</td><td class="px-3 py-2 font-mono">O(N log N)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Interval DP (Balloons)</td><td class="px-3 py-2 font-mono">dp[l][r] = best for [l..r]</td><td class="px-3 py-2">Outer loop by <strong>length</strong> <code>len=2..n</code>, split at <code>k</code></td><td class="px-3 py-2 font-mono">O(N³)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-mount" data-filename="DynamicProgramming.java" data-code="// 1. 0/1 vs Unbounded Knapsack (Notice the 1-line loop direction difference!)
+// 0/1 Knapsack (each item used ONCE -> loop capacity BACKWARDS)
+for (int i = 0; i < n; i++) {
+    for (int w = W; w >= wt[i]; w--) {
+        dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);
+    }
+}
+// Unbounded Knapsack (unlimited uses -> loop capacity FORWARDS)
+for (int coin : coins) {
+    for (int w = coin; w <= amount; w++) {
+        dp[w] = Math.min(dp[w], dp[w - coin] + 1);
+    }
+}
+
+// 2. Longest Increasing Subsequence in O(N log N)
+int lengthOfLIS(int[] nums) {
+    int[] tails = new int[nums.length];
+    int size = 0;
+    for (int x : nums) {
+        int idx = Arrays.binarySearch(tails, 0, size, x);
+        if (idx < 0) idx = -(idx + 1);       // insertion point
+        tails[idx] = x;
+        if (idx == size) size++;
+    }
+    return size;
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold">Coin Change 2 Rule</span>
+              <span><strong>Combinations</strong> (order doesn't matter): outer loop = <code>coins</code>. <strong>Permutations</strong> (order matters): outer loop = <code>amount</code>.</span>
+            </div>
+          </article>
+
+          <!-- 4.13 Bit Manipulation & Math -->
+          <article id="t-4-13" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="dp" data-search="bit manipulation math gcd powmod modular exponentiation xor power of 2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.13 Bit Manipulation &amp; Math Essentials</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">O(1) / O(log N)</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase font-bold">
+                  <tr><th class="px-3 py-2">Operation</th><th class="px-3 py-2">Java Expression</th><th class="px-3 py-2">Use Case</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="px-3 py-2 font-semibold">Check odd / even</td><td class="px-3 py-2 font-mono">(x &amp; 1) == 1</td><td class="px-3 py-2">Fast parity check</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Check k-th bit</td><td class="px-3 py-2 font-mono">((x &gt;&gt; k) &amp; 1) == 1</td><td class="px-3 py-2">Bitmask DP state check</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Set / Clear / Flip k-th</td><td class="px-3 py-2 font-mono">x | (1&lt;&lt;k) / x &amp; ~(1&lt;&lt;k) / x ^ (1&lt;&lt;k)</td><td class="px-3 py-2">State transitions</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Clear lowest set bit</td><td class="px-3 py-2 font-mono">x &amp; (x - 1)</td><td class="px-3 py-2">Count set bits (Brian Kernighan), Power of 2 check</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Isolate lowest set bit</td><td class="px-3 py-2 font-mono">x &amp; -x</td><td class="px-3 py-2">Fenwick Tree (BIT) index jump (<code>i += i &amp; -i</code>)</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold">Cancel pairs</td><td class="px-3 py-2 font-mono">a ^ a == 0, a ^ 0 == a</td><td class="px-3 py-2">Single Number, Missing Number</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-mount" data-filename="MathEssentials.java" data-code="static final long MOD = 1_000_000_007L;
+
+// Euclidean GCD | Time: O(log(min(a, b)))
+int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+
+// Fast Modular Exponentiation | Time: O(log exp)
+long powMod(long base, long exp) {
+    long res = 1;
+    base %= MOD;
+    while (exp > 0) {
+        if ((exp & 1) == 1) res = (res * base) % MOD;
+        base = (base * base) % MOD;
+        exp >>= 1;
+    }
+    return res;
+}"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 5: SENIOR SWE ADVANCED TEMPLATES                     -->
+      <!-- ============================================================ -->
+      <section id="sec-5" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-violet-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">5</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Senior SWE Advanced Templates</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Range Queries, O(1) Caches &amp; Linear String Matching — the 5 structures that differentiate Senior SWE hires.</p>
+          </div>
+        </div>
+
+        <!-- Comparison Summary Table -->
+        <div class="data-table-wrap bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold">
+                <tr>
+                  <th class="px-4 py-2.5">Structure / Algorithm</th>
+                  <th class="px-4 py-2.5">Build</th>
+                  <th class="px-4 py-2.5">Core Ops</th>
+                  <th class="px-4 py-2.5">Space</th>
+                  <th class="px-4 py-2.5">When to Pick</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="px-4 py-2.5 font-bold text-violet-600 dark:text-violet-400">Segment Tree</td><td class="px-4 py-2.5 font-mono">O(N)</td><td class="px-4 py-2.5 font-mono">O(log N)</td><td class="px-4 py-2.5 font-mono">O(4N)</td><td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Range min/max/gcd/sum, or range updates (Lazy Propagation)</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-violet-600 dark:text-violet-400">Fenwick Tree (BIT)</td><td class="px-4 py-2.5 font-mono">O(N log N)</td><td class="px-4 py-2.5 font-mono">O(log N)</td><td class="px-4 py-2.5 font-mono">O(N)</td><td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Invertible ops (+, ^); smaller &amp; faster than SegTree for sums/inversions</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-violet-600 dark:text-violet-400">LRU Cache</td><td class="px-4 py-2.5 font-mono">O(1)</td><td class="px-4 py-2.5 font-mono">O(1)</td><td class="px-4 py-2.5 font-mono">O(C)</td><td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Evict least recently used item; HashMap + 1 Doubly Linked List</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-violet-600 dark:text-violet-400">LFU Cache</td><td class="px-4 py-2.5 font-mono">O(1)</td><td class="px-4 py-2.5 font-mono">O(1)</td><td class="px-4 py-2.5 font-mono">O(C)</td><td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Evict lowest frequency (LRU tie-break); 2 Maps + per-freq DLLs + minFreq</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-violet-600 dark:text-violet-400">KMP Matching</td><td class="px-4 py-2.5 font-mono">O(M)</td><td class="px-4 py-2.5 font-mono">O(N + M)</td><td class="px-4 py-2.5 font-mono">O(M)</td><td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">Exact substring search without backtracking; repeated patterns &amp; prefix-suffix</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 5.1 Segment Tree -->
+          <article id="t-5-1" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="senior" data-search="segment tree range query point update lazy propagation min max sum">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.1 Segment Tree (Range Query + Point Update)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Query/Update: O(log N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(4N)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border-l-4 border-violet-500 text-xs sm:text-sm text-violet-950 dark:text-violet-200">
+              <strong>Mental Hook:</strong> 1-indexed binary tree array of size <code>4 * n</code>. Children of <code>node</code> are <code>2 * node</code> (left) and <code>2 * node + 1</code> (right). Every query has 3 branches: <strong>no overlap</strong> (return identity), <strong>total overlap</strong> (return <code>tree[node]</code>), or <strong>partial overlap</strong> (merge left &amp; right).
+            </div>
+            <div class="code-mount" data-filename="SegmentTree.java" data-code="// Build: O(N) | Update & Query: O(log N) | Space: O(4N)
+class SegmentTree {
+    int n;
+    int[] tree;
+
+    SegmentTree(int[] nums) {
+        n = nums.length;
+        tree = new int[4 * n];
+        if (n > 0) build(nums, 1, 0, n - 1);
+    }
+
+    private void build(int[] nums, int node, int l, int r) {
+        if (l == r) { tree[node] = nums[l]; return; }
+        int mid = l + (r - l) / 2;
+        build(nums, 2 * node, l, mid);
+        build(nums, 2 * node + 1, mid + 1, r);
+        tree[node] = tree[2 * node] + tree[2 * node + 1]; // swap op for min/max/gcd
+    }
+
+    void update(int idx, int val) { update(1, 0, n - 1, idx, val); }
+    private void update(int node, int l, int r, int idx, int val) {
+        if (l == r) { tree[node] = val; return; }
+        int mid = l + (r - l) / 2;
+        if (idx <= mid) update(2 * node, l, mid, idx, val);
+        else update(2 * node + 1, mid + 1, r, idx, val);
+        tree[node] = tree[2 * node] + tree[2 * node + 1];
+    }
+
+    int query(int ql, int qr) { return query(1, 0, n - 1, ql, qr); }
+    private int query(int node, int l, int r, int ql, int qr) {
+        if (qr < l || r < ql) return 0;                   // identity: 0 (sum), INF (min), -INF (max)
+        if (ql <= l && r <= qr) return tree[node];        // total overlap
+        int mid = l + (r - l) / 2;
+        return query(2 * node, l, mid, ql, qr)
+             + query(2 * node + 1, mid + 1, r, ql, qr);
+    }
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 font-bold mr-1">Lazy Propagation (Range Updates in O(log N))</span>
+              Add <code>int[] lazy = new int[4 * n]</code>. On total overlap during range update, apply <code>tree[node] += (r - l + 1) * delta</code> and <code>lazy[node] += delta</code>. Before recursing on partial overlap in either update or query, push <code>lazy[node]</code> down to both children and reset <code>lazy[node] = 0</code>.
+            </div>
+          </article>
+
+          <!-- 5.2 Fenwick Tree -->
+          <article id="t-5-2" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="senior" data-search="fenwick tree bit binary indexed tree prefix sum range sum inversions">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.2 Fenwick Tree / Binary Indexed Tree (BIT)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Add/Sum: O(log N)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(N)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border-l-4 border-violet-500 text-xs sm:text-sm text-violet-950 dark:text-violet-200">
+              <strong>Mental Hook:</strong> Internally <strong>1-indexed</strong> (add <code>+1</code> on entry so callers stay 0-indexed). <strong>Add climbs UP</strong> (<code>i += i &amp; -i</code>); <strong>Query jumps DOWN</strong> (<code>i -= i &amp; -i</code>). Half the code of a Segment Tree for prefix sums and inversion counts.
+            </div>
+            <div class="code-mount" data-filename="FenwickTree.java" data-code="// Point Add & Range Sum: O(log N) | Space: O(N)
+class FenwickTree {
+    int n;
+    int[] bit;
+
+    FenwickTree(int n) {
+        this.n = n;
+        this.bit = new int[n + 1];                        // 1-indexed internally
+    }
+
+    // Add delta to 0-indexed position idx
+    void add(int idx, int delta) {
+        for (int i = idx + 1; i <= n; i += i & -i) {      // climb UP adding lowest set bit
+            bit[i] += delta;
+        }
+    }
+
+    // Prefix sum of [0..idx] (0-indexed inclusive)
+    int prefixSum(int idx) {
+        int sum = 0;
+        for (int i = idx + 1; i > 0; i -= i & -i) {       // jump DOWN stripping lowest set bit
+            sum += bit[i];
+        }
+        return sum;
+    }
+
+    // Range sum of [l..r] (0-indexed inclusive)
+    int rangeSum(int l, int r) {
+        return prefixSum(r) - (l > 0 ? prefixSum(l - 1) : 0);
+    }
+}"></div>
+          </article>
+
+          <!-- 5.3 LRU Cache -->
+          <article id="t-5-3" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="senior" data-search="lru cache doubly linked list hashmap linkedhashmap eviction">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.3 LRU Cache (O(1) HashMap + Doubly Linked List)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">get &amp; put: O(1)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(C)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border-l-4 border-violet-500 text-xs sm:text-sm text-violet-950 dark:text-violet-200">
+              <strong>Mental Hook:</strong> <code>HashMap&lt;Integer, Node&gt;</code> gives O(1) key lookup; a Doubly Linked List with dummy <code>head</code> (MRU) and <code>tail</code> (LRU) sentinels eliminates every null check. Always store <code>key</code> inside <code>Node</code> so you can remove the evicted tail from the map in O(1).
+            </div>
+            <div class="code-mount" data-filename="LRUCache.java" data-code="// get & put: O(1) | Space: O(capacity)
+class LRUCache {
+    static class Node {
+        int key, val;
+        Node prev, next;
+        Node(int k, int v) { key = k; val = v; }
+    }
+
+    private final int cap;
+    private final Map<Integer, Node> map = new HashMap<>();
+    private final Node head = new Node(0, 0), tail = new Node(0, 0); // dummy sentinels
+
+    LRUCache(int capacity) {
+        this.cap = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    int get(int key) {
+        Node node = map.get(key);
+        if (node == null) return -1;
+        remove(node);
+        insertFront(node);                                // promote to Most Recently Used
+        return node.val;
+    }
+
+    void put(int key, int value) {
+        if (map.containsKey(key)) {
+            Node node = map.get(key);
+            node.val = value;
+            remove(node);
+            insertFront(node);
+            return;
+        }
+        if (map.size() == cap) {
+            Node lru = tail.prev;                         // evict Least Recently Used
+            remove(lru);
+            map.remove(lru.key);
+        }
+        Node fresh = new Node(key, value);
+        insertFront(fresh);
+        map.put(key, fresh);
+    }
+
+    private void remove(Node n) {
+        n.prev.next = n.next;
+        n.next.prev = n.prev;
+    }
+
+    private void insertFront(Node n) {
+        n.next = head.next;
+        n.prev = head;
+        head.next.prev = n;
+        head.next = n;
+    }
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold mr-1">Java Production Shortcut</span>
+              Subclass <code>new LinkedHashMap&lt;Integer, Integer&gt;(cap, 0.75f, true)</code> and override <code>protected boolean removeEldestEntry(Map.Entry&lt;Integer, Integer&gt; e) { return size() &gt; cap; }</code>.
+            </div>
+          </article>
+
+          <!-- 5.4 LFU Cache -->
+          <article id="t-5-4" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="senior" data-search="lfu cache frequency buckets minfreq doubly linked list eviction">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.4 LFU Cache (O(1) Dual HashMap + Frequency Buckets)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">get &amp; put: O(1)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(C)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border-l-4 border-violet-500 text-xs sm:text-sm text-violet-950 dark:text-violet-200">
+              <strong>Mental Hook:</strong> Three invariants keep LFU strictly O(1): (1) <code>keyMap</code> maps <code>key &rarr; Node</code>, (2) <code>freqMap</code> maps <code>frequency &rarr; its own LRU DLList</code> for tie-breaking, and (3) track <code>minFreq</code>. In <code>touch(node)</code>, if <code>oldFreq == minFreq</code> and that bucket becomes empty, increment <code>minFreq++</code>. On brand-new insertion, reset <code>minFreq = 1</code>.
+            </div>
+            <div class="code-mount" data-filename="LFUCache.java" data-code="// get & put: O(1) | Space: O(capacity)
+class LFUCache {
+    static class Node {
+        int key, val, freq = 1;
+        Node prev, next;
+        Node(int k, int v) { key = k; val = v; }
+    }
+
+    static class DLList {
+        Node head = new Node(0, 0), tail = new Node(0, 0);
+        int size = 0;
+        DLList() { head.next = tail; tail.prev = head; }
+        void addFront(Node n) {
+            n.next = head.next; n.prev = head;
+            head.next.prev = n; head.next = n;
+            size++;
+        }
+        void remove(Node n) {
+            n.prev.next = n.next; n.next.prev = n.prev;
+            size--;
+        }
+        Node removeLast() {
+            if (size == 0) return null;
+            Node lru = tail.prev;
+            remove(lru);
+            return lru;
+        }
+    }
+
+    private final int cap;
+    private int minFreq = 0;
+    private final Map<Integer, Node> keyMap = new HashMap<>();
+    private final Map<Integer, DLList> freqMap = new HashMap<>();
+
+    LFUCache(int capacity) { this.cap = capacity; }
+
+    int get(int key) {
+        Node node = keyMap.get(key);
+        if (node == null) return -1;
+        touch(node);
+        return node.val;
+    }
+
+    void put(int key, int value) {
+        if (cap == 0) return;
+        if (keyMap.containsKey(key)) {
+            Node node = keyMap.get(key);
+            node.val = value;
+            touch(node);
+            return;
+        }
+        if (keyMap.size() == cap) {
+            DLList minList = freqMap.get(minFreq);
+            Node evict = minList.removeLast();            // lowest freq, tie-broken by LRU
+            keyMap.remove(evict.key);
+        }
+        Node fresh = new Node(key, value);
+        keyMap.put(key, fresh);
+        freqMap.computeIfAbsent(1, k -> new DLList()).addFront(fresh);
+        minFreq = 1;                                      // brand-new entry always has freq 1
+    }
+
+    private void touch(Node node) {
+        int oldFreq = node.freq;
+        DLList oldList = freqMap.get(oldFreq);
+        oldList.remove(node);
+        if (oldFreq == minFreq && oldList.size == 0) minFreq++;
+        node.freq++;
+        freqMap.computeIfAbsent(node.freq, k -> new DLList()).addFront(node);
+    }
+}"></div>
+          </article>
+
+          <!-- 5.5 KMP String Matching -->
+          <article id="t-5-5" class="template-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-4" data-cat="senior" data-search="kmp string matching lps prefix suffix repeated pattern shortest palindrome">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.5 KMP String Matching (Knuth-Morris-Pratt)</h3>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Search: O(N + M)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Space: O(M)</span>
+              </div>
+            </div>
+            <div class="callout-box p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border-l-4 border-violet-500 text-xs sm:text-sm text-violet-950 dark:text-violet-200">
+              <strong>Mental Hook:</strong> Never move the text pointer <code>i</code> backwards. Precompute <code>lps[k]</code> = length of the longest <em>proper</em> prefix of <code>pat[0..k]</code> that is also a suffix. On mismatch, fall back via <code>j = lps[j - 1]</code> instead of restarting from 0.
+            </div>
+            <div class="code-mount" data-filename="KMP.java" data-code="// Build LPS: O(M) | Search: O(N + M) | Space: O(M)
+int[] buildLPS(String pat) {
+    int m = pat.length();
+    int[] lps = new int[m];
+    int len = 0;                                          // length of previous longest prefix-suffix
+    for (int i = 1; i < m; ) {
+        if (pat.charAt(i) == pat.charAt(len)) {
+            lps[i++] = ++len;
+        } else if (len > 0) {
+            len = lps[len - 1];                           // fall back without advancing i
+        } else {
+            lps[i++] = 0;
+        }
+    }
+    return lps;
+}
+
+List<Integer> kmpSearch(String text, String pat) {
+    List<Integer> matches = new ArrayList<>();
+    if (pat.isEmpty()) return matches;
+    int[] lps = buildLPS(pat);
+    int i = 0, j = 0;                                     // i -> text, j -> pat
+    while (i < text.length()) {
+        if (text.charAt(i) == pat.charAt(j)) {
+            i++; j++;
+            if (j == pat.length()) {
+                matches.add(i - j);                       // match found starting at index i - j
+                j = lps[j - 1];                           // keep searching for overlapping matches
+            }
+        } else if (j > 0) {
+            j = lps[j - 1];                               // mismatch: shift pattern using LPS
+        } else {
+            i++;
+        }
+    }
+    return matches;
+}"></div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <div><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold mr-1">Bonus LPS Tricks</span></div>
+              <div>1. <strong>Repeated Substring Pattern:</strong> string <code>s</code> of length <code>n</code> is periodic iff <code>lps[n-1] &gt; 0 &amp;&amp; n % (n - lps[n-1]) == 0</code>.</div>
+              <div>2. <strong>Shortest Palindrome:</strong> run <code>buildLPS(s + "#" + reverse(s))</code>; the last entry gives the longest palindromic prefix.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 6: SENIOR SIGNALS & DAILY 10-MIN ROUTINE             -->
+      <!-- ============================================================ -->
+      <section id="sec-6" class="scroll-mt-20 space-y-6 pb-12">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">6</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Senior SWE Signals &amp; Daily 10-Minute Routine</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Clean code isn't enough at the Senior bar—articulate trade-offs, call out edge cases early, and drill daily.</p>
+          </div>
+        </div>
+
+        <!-- 3 Senior Signal Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="callout-box bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Signal 01 • Trade-Offs</div>
+            <h3 class="font-bold text-slate-900 dark:text-white">Name Two Patterns Aloud</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Justify your choice before coding: <em>"Sorting is O(N log N) with O(1) space, whereas a min-heap is O(N log K)—since K &lt;&lt; N, I'll use the heap,"</em> or <em>"Fenwick Tree gives half the memory of a Segment Tree since sum is invertible."</em>
+            </p>
+          </div>
+          <div class="callout-box bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Signal 02 • Defensive Engineering</div>
+            <h3 class="font-bold text-slate-900 dark:text-white">Call Out Edge Cases Early</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Proactively mention <code>int</code> overflow (use <code>long</code> for sums/products), empty inputs, zero-capacity caches, duplicates, disconnected graphs, negative weights, and <code>StackOverflowError</code> on 10⁵-deep trees (offer iterative DFS).
+            </p>
+          </div>
+          <div class="callout-box bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Signal 03 • Java Craft</div>
+            <h3 class="font-bold text-slate-900 dark:text-white">Write Production-Grade Java</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Use small helper methods, descriptive variable names, <code>record</code> or private static classes instead of cryptic <code>int[4]</code> tuples, and explain DP space optimization without prematurely obfuscating your first working pass.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Daily 10-Min Checklist -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Daily 10-Minute Revision Checklist</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Progress is saved automatically in your browser. Spaced repetition locks these invariants in ~2 weeks.</p>
+            </div>
+            <button id="resetChecklistBtn" class="no-print text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+              Reset Today's Checkboxes
+            </button>
+          </div>
+
+          <div class="space-y-3" id="dailyChecklist">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition">
+              <input type="checkbox" data-check-id="min-1-3" class="daily-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-slate-900 dark:text-white">Minutes 1–3: Diagnosis Drill</div>
+                <div class="text-slate-600 dark:text-slate-300">Pick 5 random unseen LeetCode problems, read only the prompt &amp; constraints, and name the exact pattern + complexity from Section 3 without coding.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition">
+              <input type="checkbox" data-check-id="min-4-7" class="daily-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-slate-900 dark:text-white">Minutes 4–7: One Blind Template</div>
+                <div class="text-slate-600 dark:text-slate-300">Pick <strong>one</strong> template from Section 4 or Section 5 (e.g., Binary Search Last True, DSU, Fenwick Tree, or LFU Cache), type it from memory, then diff against this sheet.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition">
+              <input type="checkbox" data-check-id="min-8-10" class="daily-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-slate-900 dark:text-white">Minutes 8–10: Gotcha &amp; Mental Hook Scan</div>
+                <div class="text-slate-600 dark:text-slate-300">Toggle <strong>Quiz Mode</strong> and rapidly skim Section 2 idioms + Mental Hooks across all sections.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PATTERN RECOGNITION DECODER DATA (ALL 20 CUES)
+    // =========================================================================
+    const DECODER_ROWS = [
+      { cue: '"Sorted array" + pair / triplet / reverse', pattern: 'Two Pointers', ds: 'Indices l, r', time: 'O(N)', tier: 'sky' },
+      { cue: '"Longest / shortest contiguous subarray or substring"', pattern: 'Sliding Window', ds: 'HashMap or int[26]', time: 'O(N)', tier: 'sky' },
+      { cue: '"Subarray sum equals K" (with negative numbers!)', pattern: 'Prefix Sum + HashMap', ds: 'HashMap', time: 'O(N)', tier: 'sky' },
+      { cue: '"Next greater / smaller element", histogram, daily temps', pattern: 'Monotonic Stack', ds: 'ArrayDeque', time: 'O(N)', tier: 'sky' },
+      { cue: '"Max / min in every window of size K"', pattern: 'Monotonic Deque', ds: 'ArrayDeque', time: 'O(N)', tier: 'sky' },
+      { cue: '"Minimize the maximum" / "Maximize the minimum"', pattern: 'Binary Search on Answer', ds: 'Feasibility check O(N)', time: 'O(N log R)', tier: 'amber' },
+      { cue: '"Cycle", "middle of linked list", "duplicate in 1..n"', pattern: 'Fast & Slow Pointers', ds: 'slow, fast', time: 'O(N)', tier: 'sky' },
+      { cue: '"Overlapping intervals", "meeting rooms", "merge ranges"', pattern: 'Intervals / Sweep Line', ds: 'Sort + PriorityQueue', time: 'O(N log N)', tier: 'amber' },
+      { cue: '"Top K", "K-th largest", "merge K sorted lists"', pattern: 'Heap / QuickSelect', ds: 'PriorityQueue', time: 'O(N log K)', tier: 'amber' },
+      { cue: '"Streaming median", "balance two halves"', pattern: 'Two Heaps', ds: 'Max-Heap + Min-Heap', time: 'O(log N) / op', tier: 'emerald' },
+      { cue: '"Shortest path (unweighted)" / "minimum steps"', pattern: 'BFS', ds: 'ArrayDeque + visited', time: 'O(V + E)', tier: 'sky' },
+      { cue: '"Shortest path (non-negative weights)"', pattern: 'Dijkstra', ds: 'Min-Heap (PriorityQueue)', time: 'O((V+E) log V)', tier: 'amber' },
+      { cue: '"Task order", "prerequisites", "build dependencies"', pattern: 'Topological Sort', ds: "Kahn's BFS + indegree[]", time: 'O(V + E)', tier: 'sky' },
+      { cue: '"Connected components", "redundant edge", "dynamic grouping"', pattern: 'Union-Find (DSU)', ds: 'parent[], rank[]', time: 'O(α(N)) ≈ O(1)', tier: 'emerald' },
+      { cue: '"Prefix search", "autocomplete", "word dictionary"', pattern: 'Trie', ds: 'TrieNode[26]', time: 'O(L) / word', tier: 'emerald' },
+      { cue: '"All subsets / permutations / combinations / valid boards"', pattern: 'Backtracking', ds: 'Recursion + undo', time: 'O(2ᴺ) / O(N!)', tier: 'rose' },
+      { cue: '"Count ways", "min/max cost" + overlapping subproblems', pattern: 'Dynamic Programming', ds: 'dp[] / memoization', time: 'O(States × Trans)', tier: 'orange' },
+      { cue: '"Dynamic range sum / min / max + updates", "count inversions"', pattern: 'Segment Tree / Fenwick (BIT)', ds: 'tree[4*N] / bit[N+1]', time: 'O(log N) / op', tier: 'emerald' },
+      { cue: '"O(1) cache with recency or frequency eviction"', pattern: 'LRU / LFU Cache', ds: 'HashMap + Doubly Linked List(s)', time: 'O(1) / op', tier: 'emerald' },
+      { cue: '"Exact substring match", "repeated pattern", "prefix == suffix"', pattern: 'KMP String Matching', ds: 'lps[] failure table', time: 'O(N + M)', tier: 'sky' },
+    ];
+
+    const TIER_CLASSES = {
+      emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+      sky:     'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+      amber:   'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+      orange:  'bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300',
+      rose:    'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+    };
+
+    function renderDecoderTable() {
+      const tbody = document.getElementById('decoderBody');
+      tbody.innerHTML = DECODER_ROWS.map((row) => `
+        <tr class="decoder-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition" data-search="${(row.cue + ' ' + row.pattern + ' ' + row.ds + ' ' + row.time).toLowerCase()}">
+          <td class="px-4 py-2.5 text-slate-700 dark:text-slate-200">${row.cue}</td>
+          <td class="px-4 py-2.5 font-bold text-indigo-600 dark:text-indigo-400">
+            <span class="quiz-blur inline-block px-1.5 py-0.5 rounded">${row.pattern}</span>
+          </td>
+          <td class="px-4 py-2.5 font-mono text-xs text-slate-600 dark:text-slate-300">${row.ds}</td>
+          <td class="px-4 py-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold ${TIER_CLASSES[row.tier]}">${row.time}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 2. SINGLE-PASS SAFE JAVA SYNTAX HIGHLIGHTER & IDE CODE CARDS
+    // =========================================================================
+    const JAVA_KEYWORDS = new Set([
+      'class','static','final','private','public','protected','void','return','if','else',
+      'for','while','new','continue','break','int','long','double','boolean','char','record','this','null','true','false'
+    ]);
+    const JAVA_TYPES = new Set([
+      'String','StringBuilder','Integer','Character','Arrays','Collections','Comparator','Math',
+      'Map','HashMap','LinkedHashMap','TreeMap','Set','HashSet','TreeSet','List','ArrayList',
+      'Deque','ArrayDeque','PriorityQueue','ListNode','TreeNode','TrieNode','Node','DLList','DSU','State'
+    ]);
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJava(code) {
+      const tokenRegex = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d[\d_]*L?\b|\b[A-Za-z_]\w*\b)/g;
+      let result = '';
+      let lastIdx = 0;
+      let match;
+      while ((match = tokenRegex.exec(code)) !== null) {
+        result += escapeHtml(code.slice(lastIdx, match.index));
+        const tok = match[0];
+        if (tok.startsWith('//')) {
+          result += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+        } else if (tok.startsWith('"') || tok.startsWith("'")) {
+          result += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+        } else if (/^\d/.test(tok)) {
+          result += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+        } else if (JAVA_KEYWORDS.has(tok)) {
+          result += `<span class="tok-kw">${tok}</span>`;
+        } else if (JAVA_TYPES.has(tok)) {
+          result += `<span class="tok-type">${tok}</span>`;
+        } else {
+          result += escapeHtml(tok);
+        }
+        lastIdx = tokenRegex.lastIndex;
+      }
+      result += escapeHtml(code.slice(lastIdx));
+      return result;
+    }
+
+    function mountCodeCards() {
+      document.querySelectorAll('.code-mount').forEach((el) => {
+        const filename = el.getAttribute('data-filename') || 'Template.java';
+        const rawCode = el.getAttribute('data-code') || '';
+        el.innerHTML = `
+          <div class="code-shell rounded-xl overflow-hidden shadow-xs">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-800/80 border-b border-slate-700/80 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="flex gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </span>
+                <span class="font-mono text-slate-300 font-medium ml-1">${filename}</span>
+              </div>
+              <button class="no-print copy-btn px-2.5 py-1 rounded-md bg-slate-700 hover:bg-indigo-600 text-slate-200 hover:text-white font-sans font-semibold text-[11px] transition">
+                Copy
+              </button>
+            </div>
+            <pre class="code-pre quiz-blur p-4 m-0"><code>${highlightJava(rawCode)}</code></pre>
+          </div>
+        `;
+        const copyBtn = el.querySelector('.copy-btn');
+        copyBtn.addEventListener('click', () => copyText(rawCode, copyBtn));
+      });
+    }
+
+    function copyText(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Java template copied!');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 1800);
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE CONTROLS: SEARCH, CATEGORY, QUIZ MODE, THEME, TIMER, CHECKS
+    // =========================================================================
+    function initControls() {
+      // Theme Toggle
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const savedTheme = localStorage.getItem('dsa_theme');
+      if (savedTheme === 'dark') {
+        htmlEl.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        localStorage.setItem('dsa_theme', isDark ? 'dark' : 'light');
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+      });
+
+      // Mobile Sidebar
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const toggleSidebar = (open) => {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        toggleSidebar(sidebar.classList.contains('-translate-x-full'));
+      });
+      backdrop.addEventListener('click', () => toggleSidebar(false));
+      sidebar.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleSidebar(false)));
+
+      // Active Recall / Quiz Mode
+      const quizBtn = document.getElementById('quizToggleBtn');
+      const quizBanner = document.getElementById('quizBanner');
+      quizBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('quiz-mode');
+        quizBanner.classList.toggle('hidden', !active);
+        quizBtn.classList.toggle('ring-2', active);
+        quizBtn.classList.toggle('ring-indigo-500', active);
+        if (!active) {
+          document.querySelectorAll('.quiz-blur.revealed').forEach((el) => el.classList.remove('revealed'));
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('quiz-mode')) return;
+        const target = e.target.closest('.quiz-blur');
+        if (target) target.classList.toggle('revealed');
+      });
+
+      // Live Search + Category Filter
+      let activeCategory = 'all';
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const decoderCount = document.getElementById('decoderCount');
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', !q);
+
+        // Filter Decoder Rows
+        let visibleRows = 0;
+        document.querySelectorAll('.decoder-row').forEach((row) => {
+          const match = !q || row.getAttribute('data-search').includes(q);
+          row.classList.toggle('hidden', !match);
+          if (match) visibleRows++;
+        });
+        decoderCount.textContent = `${visibleRows} / ${DECODER_ROWS.length} cues`;
+
+        // Filter Template Cards
+        document.querySelectorAll('.template-card').forEach((card) => {
+          const cat = card.getAttribute('data-cat');
+          const text = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+          const catOk = activeCategory === 'all' || cat === activeCategory;
+          const qOk = !q || text.includes(q);
+          card.classList.toggle('hidden', !(catOk && qOk));
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-cat');
+          document.querySelectorAll('.cat-pill').forEach((p) => {
+            const isAct = p === pill;
+            p.classList.toggle('bg-indigo-600', isAct);
+            p.classList.toggle('text-white', isAct);
+            p.classList.toggle('bg-slate-100', !isAct);
+            p.classList.toggle('dark:bg-slate-800', !isAct);
+            p.classList.toggle('text-slate-600', !isAct);
+            p.classList.toggle('dark:text-slate-300', !isAct);
+          });
+          applyFilters();
+        });
+      });
+
+      // 10-Minute Countdown Timer
+      let secondsLeft = 600;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerToggleBtn = document.getElementById('timerToggleBtn');
+      const timerDot = document.getElementById('timerDot');
+
+      function updateTimerUI() {
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+      }
+
+      timerToggleBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerToggleBtn.textContent = 'Start';
+          timerDot.classList.remove('animate-pulse', 'bg-amber-500');
+          timerDot.classList.add('bg-emerald-500');
+        } else {
+          timerToggleBtn.textContent = 'Pause';
+          timerDot.classList.remove('bg-emerald-500');
+          timerDot.classList.add('animate-pulse', 'bg-amber-500');
+          timerInterval = setInterval(() => {
+            if (secondsLeft > 0) {
+              secondsLeft--;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              timerToggleBtn.textContent = 'Done';
+              showToast('10-minute daily revision complete!');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        secondsLeft = 600;
+        updateTimerUI();
+        timerToggleBtn.textContent = 'Start';
+        timerDot.classList.remove('animate-pulse', 'bg-amber-500');
+        timerDot.classList.add('bg-emerald-500');
+      });
+
+      // Daily Checklist Persistence
+      const checks = document.querySelectorAll('.daily-check');
+      checks.forEach((cb) => {
+        const id = cb.getAttribute('data-check-id');
+        cb.checked = localStorage.getItem('dsa_check_' + id) === '1';
+        cb.addEventListener('change', () => {
+          localStorage.setItem('dsa_check_' + id, cb.checked ? '1' : '0');
+        });
+      });
+      document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+        checks.forEach((cb) => {
+          cb.checked = false;
+          localStorage.removeItem('dsa_check_' + cb.getAttribute('data-check-id'));
+        });
+        showToast("Today's checklist reset!");
+      });
+    }
+
+    // Boot
+    renderDecoderTable();
+    mountCodeCards();
+    initControls();
+  </script>
+</body>
+</html>

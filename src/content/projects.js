@@ -234,4 +234,21 @@ export default [
     featured: true,
     kind: "featured",
   },
+  {
+    name: "Java DSA Daily Revision Cheat Sheet",
+    description:
+      "A single-page interactive Java DSA handbook for SWE and Senior SWE interview prep: Big-O constraint decoding, 20 pattern-recognition cues, 18 copy-paste Java templates, quiz mode with active recall, live search, and print-to-PDF support.",
+    tags: ["Java", "DSA", "Interview Prep", "Interactive", "Education"],
+    highlights: [
+      "Big-O and constraint-to-algorithm decoder to eliminate non-viable approaches in the first 30 seconds.",
+      "Copy-paste Java templates for core and senior-level patterns: sliding window, segment trees, LRU/LFU, KMP, and more.",
+      "Active-recall quiz mode that blurs patterns and code, plus a 10-minute daily revision timer.",
+      "Live search, category filters, dark mode, and print-optimized Save-as-PDF layout.",
+    ],
+    links: [
+      { label: "Live", href: "/java_dsa_daily_revision_cheat_sheet.html" },
+    ],
+    featured: true,
+    kind: "featured",
+  },
 ];
