@@ -7,6 +7,7 @@ export const curatedCategories = [
   ['Systems Programming', 'Build a precise model of Linux processes, memory, and I/O.'],
   ['Frontend', 'Interfaces, browser fundamentals, and hands-on application design.'],
   ['Payments & Financial Infrastructure', 'Follow money movement, ledgers, and payment reliability.'],
+  ['Interview Prep', 'Algorithms, patterns, and rapid-recall practice for coding interviews.'],
 ];
 
 export function categorySummary(items, category) {
